@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suriya Fan Club Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // Replace with your EmailJS Public Key
+            emailjs.init("H9mdH7gCVB2nNU7jF");
+        })();
+    </script>
+</head>
+<body>
+    <header class="app-header">
+        <img src="image/suriya.png" alt="Actor Suriya" class="header-photo">
+        <h1>Suriya Fan Club</h1>
+        <h2>Suriya Narppani Mandram</h2>
+        <p>Welcome! Please complete the registration and feedback form below.</p>
+    </header>
+
+    <main class="container">
+        <!-- Location Permission Section -->
+        <section id="location-section" class="card">
+            <div id="location-status">
+                <div class="loader" id="loader"></div>
+                <p id="location-message">Please allow location access to continue.</p>
+            </div>
+            <button id="retry-btn" class="btn hidden" onclick="requestLocation()">Try Again</button>
+        </section>
+
+        <!-- Form Section -->
+        <section id="form-section" class="card hidden">
+            <div class="location-info">
+                <h3>Detected Location</h3>
+                <p id="display-address">Locating...</p>
+                <small id="display-coords"></small>
+            </div>
+
+            <form id="registration-form">
+                <!-- Hidden fields for location tracking -->
+                <input type="hidden" id="lat" name="lat">
+                <input type="hidden" id="lon" name="lon">
+                <input type="hidden" id="detected_address" name="detected_address">
+                <input type="hidden" id="datetime" name="datetime">
+
+                <!-- Personal Information -->
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" name="full_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number *</label>
+                        <input type="tel" name="mobile" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Age *</label>
+                            <input type="number" name="age" required>
+                        </div>
+                        <div class="form-group half">
+                            <label>Gender *</label>
+                            <select name="gender" required>
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address *</label>
+                        <input type="text" name="user_address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>City *</label>
+                            <input type="text" name="city" required>
+                        </div>
+                        <div class="form-group half">
+                            <label>District *</label>
+                            <input type="text" name="district" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>State *</label>
+                            <input type="text" name="state" required>
+                        </div>
+                        <div class="form-group half">
+                            <label>Pincode *</label>
+                            <input type="text" name="pincode" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Suriya Fan Information -->
+                <fieldset>
+                    <legend>Suriya Fan Information</legend>
+                    <div class="form-group">
+                        <label>How much do you like Suriya? *</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="fan_rating" value="1 - Not Much" required> 1 - Not Much</label>
+                            <label><input type="radio" name="fan_rating" value="2 - A Little"> 2 - A Little</label>
+                            <label><input type="radio" name="fan_rating" value="3 - Good"> 3 - Good</label>
+                            <label><input type="radio" name="fan_rating" value="4 - Very Much"> 4 - Very Much</label>
+                            <label><input type="radio" name="fan_rating" value="5 - Huge Fan"> 5 - Huge Fan</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>How long have you been a Suriya fan?</label>
+                        <input type="text" name="fan_duration" placeholder="e.g. 10 years">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Favourite Movie</label>
+                            <input type="text" name="fav_movie">
+                        </div>
+                        <div class="form-group half">
+                            <label>Favourite Character</label>
+                            <input type="text" name="fav_character">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Favourite Song</label>
+                        <input type="text" name="fav_song">
+                    </div>
+                    <div class="form-group">
+                        <label>Which Suriya movie do you watch repeatedly?</label>
+                        <input type="text" name="repeated_movie">
+                    </div>
+                    <div class="form-group">
+                        <label>What do you like most about Suriya?</label>
+                        <input type="text" name="like_most">
+                    </div>
+                    <div class="form-group">
+                        <label>Which Suriya movie inspired you the most?</label>
+                        <input type="text" name="inspired_movie">
+                    </div>
+                    <div class="form-group">
+                        <label>What is your favourite Suriya dialogue?</label>
+                        <textarea name="fav_dialogue" rows="2"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>First Suriya movie you watched?</label>
+                            <input type="text" name="first_movie">
+                        </div>
+                        <div class="form-group half">
+                            <label>Best performance?</label>
+                            <input type="text" name="best_performance">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Favourite recent film?</label>
+                        <input type="text" name="recent_film">
+                    </div>
+                </fieldset>
+
+                <!-- Fan Club Information -->
+                <fieldset>
+                    <legend>Fan Club Information</legend>
+                    <div class="form-group">
+                        <label>Are you currently a member of any Suriya fan club?</label>
+                        <div class="radio-group-inline">
+                            <label><input type="radio" name="is_member" value="Yes"> Yes</label>
+                            <label><input type="radio" name="is_member" value="No" checked> No</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Have you participated in any Suriya fan activities?</label>
+                        <div class="radio-group-inline">
+                            <label><input type="radio" name="fan_activities" value="Yes"> Yes</label>
+                            <label><input type="radio" name="fan_activities" value="No" checked> No</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Have you participated in any Suriya Narppani Mandram activities?</label>
+                        <div class="radio-group-inline">
+                            <label><input type="radio" name="mandram_activities" value="Yes"> Yes</label>
+                            <label><input type="radio" name="mandram_activities" value="No" checked> No</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Would you like to participate in future fan-club activities?</label>
+                        <div class="radio-group-inline">
+                            <label><input type="radio" name="future_activities" value="Yes" checked> Yes</label>
+                            <label><input type="radio" name="future_activities" value="No"> No</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>What type of fan-club activities are you interested in?</label>
+                        <input type="text" name="interested_activities" placeholder="E.g., Blood donation, food distribution, movie celebrations">
+                    </div>
+                </fieldset>
+
+                <!-- Message / Feedback -->
+                <fieldset>
+                    <legend>Message & Feedback</legend>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" name="subject">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="message" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Why are you a Suriya fan? *</label>
+                        <textarea name="why_fan" rows="4" required></textarea>
+                    </div>
+                </fieldset>
+                
+                <button type="submit" class="btn btn-primary" id="submit-btn">Submit Registration</button>
+                <p id="form-status" class="form-status hidden"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
