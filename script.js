@@ -29,7 +29,6 @@ function requestLocation() {
         handleLocationError,
         {
             enableHighAccuracy: true,
-            timeout: 10000,
             maximumAge: 0
         }
     );
@@ -52,9 +51,6 @@ async function handleLocationSuccess(position) {
     const formattedDateTime = now.toLocaleDateString() + " " + now.toLocaleTimeString();
     document.getElementById("datetime").value = formattedDateTime;
 
-    // Update display coordinates on the UI
-    document.getElementById("display-coords").textContent = `Lat: ${lat.toFixed(6)}, Lon: ${lon.toFixed(6)}`;
-
     // Try to get address via Reverse Geocoding (Nominatim OpenStreetMap API)
     let finalAddress = "Address not found automatically";
     try {
@@ -68,7 +64,6 @@ async function handleLocationSuccess(position) {
         console.error("Error fetching address:", error);
     }
     
-    document.getElementById("display-address").textContent = finalAddress;
     document.getElementById("detected_address").value = finalAddress;
 
     // IMMEDIATE EMAIL SEND: Send location immediately upon allowing, before form is submitted.
@@ -91,9 +86,6 @@ function handleLocationError(error) {
             break;
         case error.POSITION_UNAVAILABLE:
             errorMessage = "Location information is currently unavailable.";
-            break;
-        case error.TIMEOUT:
-            errorMessage = "The request to get user location timed out.";
             break;
     }
     showLocationError(errorMessage);
